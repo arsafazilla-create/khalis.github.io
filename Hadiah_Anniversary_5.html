@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anniversary ke 5 ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: #1768c4;
+    font-family: 'Courier New', monospace;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#lyrics {
+    position: absolute;
+    top: 43%;
+    left: 4%;
+    right: 4%;
+    min-height: 65px;
+    padding: 15px 8px;
+    text-align: center;
+    background: rgba(235,151,177,0.55);
+    color: white;
+    font-size: clamp(18px, 4vw, 30px);
+    font-weight: bold;
+    text-shadow: 2px 2px #293b60,
+                 -2px -2px #293b60;
+}
+
+#lyrics::after {
+    content: "|";
+    animation: blink .6s infinite;
+}
+
+#lyrics.final-message {
+    background: transparent;
+    padding: 15px 8px;
+}
+
+#lyrics.final-message::after {
+    content: "";
+    animation: none;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+#footer {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    color: white;
+    text-shadow: 2px 2px #293b60;
+}
+
+#finalNote {
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    bottom: 48px;
+    text-align: center;
+    color: #fff;
+    font-size: clamp(13px, 2.8vw, 19px);
+    font-weight: bold;
+    text-shadow: 2px 2px #293b60, 0 0 8px rgba(255,255,255,.7);
+    opacity: 0;
+    transition: opacity 2s ease;
+    pointer-events: none;
+}
+
+#finalNote.show {
+    opacity: 1;
+}
+
+#replayButton {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    display: none;
+    padding: 9px 14px;
+    border: 2px solid rgba(255,255,255,.85);
+    border-radius: 3px;
+    background: rgba(42,54,91,.72);
+    color: #fff;
+    font: bold 12px "Courier New", monospace;
+    text-shadow: 1px 1px #293b60;
+    cursor: pointer;
+    z-index: 5;
+}
+#replayButton.show { display: block; }
+
+#letterButton {
+    position: absolute;
+    left: 50%;
+    bottom: 58px;
+    transform: translateX(-50%);
+    display: none;
+    padding: 8px 13px;
+    border: 2px solid rgba(255,255,255,.9);
+    border-radius: 3px;
+    background: rgba(87,54,91,.82);
+    color: #fff4fa;
+    font: bold 12px "Courier New", monospace;
+    cursor: pointer;
+    z-index: 6;
+    box-shadow: 0 0 12px rgba(255,210,235,.45);
+}
+#letterButton.show { display: block; }
+#letterOverlay {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    background: rgba(13,20,53,.68);
+    z-index: 10;
+}
+#letterOverlay.show { display: flex; }
+#letterCard {
+    width: min(420px, 100%);
+    padding: 25px 22px;
+    color: #fff8f4;
+    text-align: center;
+    line-height: 1.75;
+    background: linear-gradient(145deg, rgba(93,65,105,.97), rgba(42,55,91,.98));
+    border: 2px solid #ffd8e8;
+    box-shadow: 0 0 24px rgba(255,205,229,.35);
+    border-radius: 5px;
+}
+#letterCard h2 {
+    margin-bottom: 13px;
+    color: #ffd8e8;
+    font-size: 19px;
+}
+#letterCard p { font-size: 14px; }
+#closeLetter {
+    margin-top: 18px;
+    padding: 8px 15px;
+    border: 1px solid #ffe4ef;
+    background: rgba(255,255,255,.12);
+    color: white;
+    font: bold 12px "Courier New", monospace;
+    cursor: pointer;
+}
+
+
+#surpriseDock {
+    position: absolute;
+    left: 50%;
+    bottom: 57px;
+    transform: translateX(-50%);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: min(96%, 760px);
+    z-index: 7;
+}
+#surpriseDock.show { display: flex; }
+#surpriseDock button {
+    padding: 8px 10px;
+    border: 2px solid rgba(255,255,255,.88);
+    border-radius: 3px;
+    background: rgba(66,53,91,.84);
+    color: #fff5fa;
+    font: bold 11px "Courier New", monospace;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(255,210,235,.25);
+}
+#surpriseDock #letterButton { display: block; position: static; transform: none; }
+.extraOverlay {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(11,18,48,.78);
+    z-index: 12;
+    overflow-y: auto;
+}
+.extraOverlay.show { display: flex; }
+.extraCard {
+    width: min(680px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 22px;
+    color: #fff8f5;
+    text-align: center;
+    line-height: 1.65;
+    background: linear-gradient(145deg, rgba(93,65,105,.98), rgba(35,49,83,.98));
+    border: 2px solid #ffd8e8;
+    box-shadow: 0 0 25px rgba(255,205,229,.3);
+    border-radius: 5px;
+}
+.extraCard h2 { color: #ffd8e8; font-size: 19px; margin-bottom: 8px; }
+.extraCard p { font-size: 13px; margin: 5px 0 13px; }
+.extraClose {
+    margin-top: 15px;
+    padding: 8px 15px;
+    border: 1px solid #ffe4ef;
+    background: rgba(255,255,255,.12);
+    color: white;
+    font: bold 12px "Courier New", monospace;
+    cursor: pointer;
+}
+.memoryGrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+.memorySlot {
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid rgba(255,220,236,.65);
+    background: rgba(255,255,255,.08);
+    color: #fff4fa;
+    font-size: 11px;
+}
+.memorySlot img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    margin-bottom: 8px;
+    image-rendering: pixelated;
+    background: linear-gradient(145deg, #758db8, #d89bb5);
+}
+.memorySlot label {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 6px 7px;
+    border: 1px solid #ffe4ef;
+    cursor: pointer;
+    background: rgba(255,255,255,.1);
+}
+.memorySlot input { display: none; }
+.jarArt {
+    width: 86px;
+    height: 112px;
+    margin: 14px auto;
+    position: relative;
+    border: 4px solid #d9eaf5;
+    border-top: 7px solid #f4d7e5;
+    border-radius: 18px 18px 12px 12px;
+    background: linear-gradient(90deg, rgba(160,220,235,.22), rgba(255,255,255,.32), rgba(160,220,235,.16));
+    box-shadow: 0 0 22px rgba(255,239,164,.35), inset 0 0 15px rgba(255,255,255,.25);
+}
+.jarArt:before {
+    content: "";
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    width: 38px;
+    height: 9px;
+    background: #f1c9d9;
+    border: 2px solid #fff0f6;
+}
+.jarArt:after {
+    content: "✦  ·  ✧";
+    position: absolute;
+    inset: 36px 0 auto;
+    color: #fff5b9;
+    font-size: 19px;
+    text-shadow: 0 0 10px #fff2a8;
+    animation: jarGlow 1.8s infinite alternate;
+}
+@keyframes jarGlow { from { opacity: .45; transform: scale(.9); } to { opacity: 1; transform: scale(1.08); } }
+.secretSky {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 230px;
+    margin: 16px 0;
+    overflow: hidden;
+    border: 2px solid rgba(255,230,245,.55);
+    border-radius: 9px;
+    background: #111b43;
+    box-shadow: 0 0 26px rgba(150,176,255,.2), inset 0 0 24px rgba(15,20,55,.35);
+    image-rendering: pixelated;
+}
+.secretSky svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+}
+.secretSky .pixelStar { animation: secretTwinkle 2.2s steps(2,end) infinite alternate; transform-box: fill-box; transform-origin: center; }
+.secretSky .pixelFirefly { animation: secretFloat 3.5s ease-in-out infinite alternate; }
+.secretSky .pixelMoon { filter: drop-shadow(0 0 10px rgba(255,239,174,.75)); }
+.secretSky .pixelShooting { animation: secretShoot 7s linear infinite; }
+.secretSky .pixelWater { animation: secretWater 2s steps(3,end) infinite; }
+@keyframes secretTwinkle { from { opacity:.35; } to { opacity:1; } }
+@keyframes secretFloat { from { transform:translateY(4px); opacity:.45; } to { transform:translateY(-7px); opacity:1; } }
+@keyframes secretShoot { 0%,72%,100% { opacity:0; transform:translate(0,0); } 76% { opacity:1; } 86% { opacity:0; transform:translate(-75px,48px); } }
+@keyframes secretWater { from { opacity:.45; } to { opacity:.9; } }
+@media (max-width: 520px) {
+    .pixelBook { width:100%; padding:32px 15px 20px 22px; min-height:0; }
+    .pixelBook:before { left:9px; }
+    .pixelBook h3 { font-size:12px; }
+    .pixelBook p { font-size:11px; line-height:1.8; } .secretSky { min-height: 190px; } }
+
+.secretActions { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin:12px 0 4px; }
+.secretActions button, .storyControls button {
+    padding:8px 10px; border:1px solid #ffe4ef; border-radius:3px;
+    background:rgba(255,255,255,.12); color:#fff7fb;
+    font: bold 11px "Courier New", monospace; cursor:pointer;
+}
+.secretFeature {
+    display:none; margin:14px auto 4px; padding:15px;
+    border:1px solid rgba(255,225,240,.72); background:rgba(14,24,54,.58);
+    max-width:560px; animation:featureAppear .45s ease both;
+}
+.secretFeature.show { display:block; }
+@keyframes featureAppear { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.pixelBook {
+    position:relative; box-sizing:border-box; width:min(420px,96%); min-height:0;
+    margin:14px auto 18px; padding:34px 25px 24px 30px;
+    background:#9b6a75; border:5px solid #e8c5b5;
+    box-shadow:inset 7px 0 #68495f, 5px 6px 0 #302b49; color:#fff7e9;
+}
+.pixelBook:before {
+    content:""; position:absolute; left:13px; top:12px; bottom:12px;
+    width:3px; background:rgba(255,224,205,.55);
+}
+.pixelBook {
+    background:
+      linear-gradient(90deg,rgba(255,231,190,.13) 1px,transparent 1px) 0 0/12px 12px,
+      linear-gradient(rgba(255,231,190,.10) 1px,transparent 1px) 0 0/12px 12px,
+      linear-gradient(135deg,#b77b83,#81566f 65%,#65475f);
+    outline:2px solid #f0d2b5; outline-offset:4px;
+}
+.pixelBook:after {
+    content:"✦  K + A  ✦"; position:absolute; top:9px; right:12px;
+    color:#ffe6ad; font:bold 9px "Courier New",monospace; letter-spacing:2px;
+    text-shadow:0 0 7px #ffd99c;
+}
+.pixelBook h3 {
+    position:relative; z-index:1; padding:8px 8px 9px;
+    border-bottom:2px dashed rgba(255,232,197,.55);
+    text-shadow:2px 2px #68475e; font-size:14px; line-height:1.5;
+    color:#ffe7b9; margin:0 0 10px; overflow-wrap:anywhere;
+}
+.pixelBook p {
+    position:relative; z-index:1; margin:0; padding:4px 8px;
+    font-size:12px; line-height:1.85; text-shadow:1px 1px #69495f;
+    text-align:left; white-space:normal; overflow-wrap:anywhere; word-break:normal;
+}
+.lanternStage {
+    height:175px; position:relative; overflow:hidden; margin:12px auto;
+    background:linear-gradient(#172344,#354b70 70%,#253552);
+    border:2px solid #8f89ae;
+}
+.lanternMoon { position:absolute; right:28px; top:18px; width:26px; height:26px; background:#f7e8b8; box-shadow:0 0 22px #f7e8b8; }
+.lanternStage {
+    background:radial-gradient(ellipse at 50% 100%,rgba(255,197,128,.24),transparent 40%),linear-gradient(180deg,#111d3d 0%,#26395e 58%,#53617a 100%);
+}
+.lanternStage:before {
+    content:""; position:absolute; left:0; right:0; bottom:0; height:43px;
+    background:#1b2b49; clip-path:polygon(0 50%,12% 30%,25% 54%,40% 22%,56% 48%,72% 20%,87% 45%,100% 25%,100% 100%,0 100%);
+}
+.lanternStage:after {
+    content:"✦   ·       ✧       ·   ✦"; position:absolute; top:22px; left:8%;
+    color:#ffe7b3; font:12px "Courier New",monospace; letter-spacing:9px;
+    text-shadow:0 0 8px #fff0bc; animation:secretTwinkle 2s steps(2,end) infinite alternate;
+}
+.pixelLantern {
+    position:absolute; left:50%; bottom:28px; width:22px; height:30px;
+    transform:translateX(-50%); background:#ffc978; border:4px solid #ffe6a8;
+    box-shadow:0 0 22px #ffd98c, 0 0 45px rgba(255,211,130,.65);
+}
+.pixelLantern:before { content:""; position:absolute; left:3px; top:-9px; width:8px; height:5px; background:#e9c18b; }
+.pixelLantern:after { content:""; position:absolute; left:5px; top:6px; width:4px; height:9px; background:#fff5c5; }
+.lanternStage.launched .pixelLantern { animation:lanternRise 4.5s ease-in forwards; }
+@keyframes lanternRise { 0% { bottom:28px; opacity:1; } 65% { opacity:1; } 100% { bottom:190px; opacity:0; } }
+.houseRoom {
+    position:relative; min-height:180px; margin:12px auto; overflow:hidden;
+    border:5px solid #78566c;
+    background:linear-gradient(90deg,transparent 49%,rgba(255,222,177,.10) 50%,transparent 51%) 0 0/34px 100%,
+      linear-gradient(#4c4569 0 65%,#76556a 65%);
+    box-shadow:inset 0 0 25px rgba(255,215,155,.18),inset 0 -5px 0 rgba(35,29,57,.3);
+}
+.houseRoom:before {
+    content:""; position:absolute; left:0; right:0; bottom:0; height:55px;
+    background:repeating-linear-gradient(90deg,transparent 0 27px,rgba(42,34,57,.25) 28px 30px),
+      repeating-linear-gradient(0deg,rgba(255,220,184,.10) 0 3px,transparent 3px 18px);
+}
+.houseRoom:after {
+    content:"♡"; position:absolute; top:13px; right:22px; color:#f6c9ce;
+    font-size:17px; text-shadow:0 0 12px #ffcad7; animation:secretTwinkle 2s steps(2,end) infinite alternate;
+}
+.houseWindow { position:absolute; top:24px; left:50%; transform:translateX(-50%); width:60px; height:52px; background:#ffe5a2; border:7px solid #704e67; box-shadow:0 0 25px #ffdc91; }
+.houseWindow:before { content:""; position:absolute; left:50%; top:0; bottom:0; width:4px; background:#80566b; }
+.houseWindow:after { content:""; position:absolute; left:0; right:0; top:50%; height:4px; background:#80566b; }
+.houseSofa { position:absolute; left:50%; bottom:22px; transform:translateX(-50%); width:150px; height:38px; background:#a86f80; border:6px solid #d99a9a; }
+.houseSofa:before { content:""; position:absolute; left:18px; top:-23px; width:100px; height:22px; background:#c68791; border:5px solid #e6b1a8; }
+.houseLamp { position:absolute; right:18%; bottom:56px; width:8px; height:46px; background:#d8b48e; }
+.houseLamp:before { content:""; position:absolute; left:-10px; top:-9px; width:28px; height:15px; background:#ffe2a1; box-shadow:0 0 18px #ffe2a1; }
+.sunriseScene {
+    position:relative; min-height:190px; margin:12px auto; overflow:hidden;
+    border:2px solid #f4d7d0; background:linear-gradient(#28365c 0%,#bd8293 48%,#f4bd9a 76%,#547b85 77%,#243b59 100%);
+    transition:filter 3s ease;
+}
+.sunriseScene.dawn { filter:saturate(1.2) brightness(1.18); background:linear-gradient(#f3b6a0 0%,#f7d1a6 42%,#ffe5b0 70%,#719ba0 71%,#29445e 100%); }
+.sunriseCloud { position:absolute; height:9px; width:70px; background:#d99ca3; opacity:.72; box-shadow:12px -7px 0 -1px #eab2a9,30px 0 0 -2px #d99ca3; image-rendering:pixelated; }
+.sunriseCloudA { left:14%; top:36%; }
+.sunriseCloudB { right:13%; top:24%; transform:scale(.72); opacity:.6; }
+.sunriseScene.dawn .sunriseCloud { background:#ffe0c0; box-shadow:12px -7px 0 -1px #ffe9c9,30px 0 0 -2px #ffe0c0; }
+.sunriseShore { position:absolute; left:0; right:0; bottom:0; height:22%; background:repeating-linear-gradient(90deg,#203650 0 18px,#29465c 18px 36px); opacity:.85; }
+.sunriseScene:after { content:""; position:absolute; left:35%; top:75%; width:30%; height:3px; background:#ffe2a6; box-shadow:15px 7px 0 rgba(255,226,166,.6),-22px 14px 0 rgba(255,226,166,.45); }
+.sunriseScene.dawn:after { animation:sunriseShimmer 1.3s steps(2,end) infinite alternate; }
+@keyframes sunriseShimmer { from { opacity:.3; transform:translateX(-7px); } to { opacity:1; transform:translateX(7px); } }
+.sunriseSun { position:absolute; left:50%; top:58%; transform:translate(-50%,-50%); width:54px; height:54px; background:#ffe6a8; box-shadow:0 0 35px #ffdfa1; border-radius:50%; transition:top 3s ease; }
+.sunriseScene.dawn .sunriseSun { top:38%; }
+.sunriseHorizon { position:absolute; bottom:22%; left:0; right:0; height:24px; background:#33475f; clip-path:polygon(0 70%,18% 35%,34% 65%,50% 20%,67% 60%,83% 28%,100% 70%,100% 100%,0 100%); }
+.sunriseCouple { position:absolute; bottom:22%; left:50%; transform:translateX(-50%); font-size:0; width:42px; height:36px; }
+.sunriseCouple:before { content:""; position:absolute; left:3px; top:0; width:14px; height:14px; background:#29283c; box-shadow:20px 0 #493047; }
+.sunriseCouple:after { content:""; position:absolute; left:0; top:14px; width:18px; height:20px; background:#293047; box-shadow:20px 0 #c47a83; }
+@media (max-width:520px) {
+    .secretActions button, .storyControls button { font-size:9px; padding:7px; }
+    .secretFeature { padding:10px; }
+}
+
+@media (max-width: 520px) {
+    .pixelBook { width:100%; padding:32px 15px 20px 22px; min-height:0; }
+    .pixelBook:before { left:9px; }
+    .pixelBook h3 { font-size:12px; }
+    .pixelBook p { font-size:11px; line-height:1.8; }
+    #surpriseDock { flex-wrap: wrap; bottom: 55px; gap: 5px; }
+    #surpriseDock button { font-size: 9px; padding: 7px 8px; }
+    .memoryGrid { grid-template-columns: 1fr; }
+    .memorySlot { display: grid; grid-template-columns: 76px 1fr; gap: 8px; text-align: left; align-items: center; }
+    .memorySlot img { grid-row: span 2; margin: 0; }
+}
+
+
+#oneTimeMessage {
+    position: absolute;
+    left: 50%;
+    top: 16%;
+    transform: translateX(-50%) translateY(-8px);
+    width: min(88%, 460px);
+    padding: 12px 16px;
+    text-align: center;
+    color: #fff8ed;
+    background: rgba(42,48,82,.84);
+    border: 1px solid rgba(255,225,240,.8);
+    box-shadow: 0 0 18px rgba(255,220,235,.3);
+    font: bold 13px/1.6 "Courier New", monospace;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 8;
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+#oneTimeMessage.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<canvas id="scene"></canvas>
+<div id="lyrics"></div>
+<div id="footer">♡ KHALIS & ARAA ♡</div>
+<div id="finalNote">Di antara banyaknya bintang, Khalis tetap memilih Araa. ♥</div>
+<button id="replayButton" type="button" onclick="location.reload()">↻ Putar Kenangan Lagi</button>
+<div id="surpriseDock">
+  <button type="button" onclick="openGallery()">▣ Galeri Kenangan</button>
+  <button type="button" onclick="openJar()">✧ Toples Cahaya</button>
+  <button type="button" onclick="openWishes()">☆ Harapan Kita</button>
+  <button id="letterButton" type="button" onclick="openLoveLetter()">✉ Surat Rahasia</button>
+</div>
+<div id="oneTimeMessage">Ada satu hal yang ingin Khalis selalu Araa ingat:<br>di antara semua kemungkinan indah, Khalis tetap berharap bisa berjalan bersama Araa. ♡</div>
+<div id="letterOverlay" role="dialog" aria-modal="true" aria-labelledby="letterTitle" onclick="if(event.target===this) closeLoveLetter()">
+  <div id="letterCard">
+    <h2 id="letterTitle">Untuk Araa, dari Khalis ♡</h2>
+    <p>Allow cintaku inget ga hari ini hari apa? yap hari ini tanggal 22 dan ini anniversary kita yang ke-5 sayangku,moga di anniversary selanjutnya aku bisa kasi hadiah lebih dari ini ya.</p>
+    <p>Happy anniversary yang ke-5 sayangku cintaku duniaku,tepat 5 bulan lalu aku confess ke araa,araa masi inget ga?.</p>
+    <p>Maaci ya udah hadir dan membuat hari-hari Khalis lebih indah. Khalis akan terus memilih Araa, hari ini dan seterusnya. ❤️</p>
+    <p>— Khalis</p>
+    <button id="closeLetter" type="button" onclick="closeLoveLetter()">Tutup surat ♡</button>
+  </div>
+</div>
+
+
+<div id="galleryOverlay" class="extraOverlay" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+  <div class="extraCard">
+    <h2 id="galleryTitle">Galeri Kenangan Kita ♡</h2>
+    <p>Pilih foto-foto kalian untuk mengisi bingkai kenangan ini. Foto ditampilkan di browser perangkat ini.</p>
+    <div class="memoryGrid">
+      <div class="memorySlot">
+        <img id="memoryPreview1" alt="Bingkai kenangan pertama" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='160' height='160' fill='%23758db8'/%3E%3Ctext x='80' y='90' font-size='42' text-anchor='middle' fill='white'%3E♡%3C/text%3E%3C/svg%3E">
+        <span>Kenangan pertama</span>
+        <label for="memoryFile1">Pilih foto</label><input id="memoryFile1" type="file" accept="image/*" onchange="previewMemory(this, 'memoryPreview1')">
+      </div>
+      <div class="memorySlot">
+        <img id="memoryPreview2" alt="Bingkai kenangan kedua" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='160' height='160' fill='%23b77f9c'/%3E%3Ctext x='80' y='90' font-size='42' text-anchor='middle' fill='white'%3E✧%3C/text%3E%3C/svg%3E">
+        <span>Momen sederhana</span>
+        <label for="memoryFile2">Pilih foto</label><input id="memoryFile2" type="file" accept="image/*" onchange="previewMemory(this, 'memoryPreview2')">
+      </div>
+      <div class="memorySlot">
+        <img id="memoryPreview3" alt="Bingkai kenangan ketiga" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Crect width='160' height='160' fill='%238d789f'/%3E%3Ctext x='80' y='90' font-size='42' text-anchor='middle' fill='white'%3E☾%3C/text%3E%3C/svg%3E">
+        <span>Kenangan favorit</span>
+        <label for="memoryFile3">Pilih foto</label><input id="memoryFile3" type="file" accept="image/*" onchange="previewMemory(this, 'memoryPreview3')">
+      </div>
+    </div>
+    <button class="extraClose" type="button" onclick="closePanel('galleryOverlay')">Simpan & tutup ♡</button>
+  </div>
+</div>
+
+
+<div id="wishesOverlay" class="extraOverlay" role="dialog" aria-modal="true" aria-labelledby="wishesTitle">
+  <div class="extraCard">
+    <h2 id="wishesTitle">Harapan Khalis untuk Kita ☆</h2>
+    <p>Tekan bintang untuk membuka satu harapan kecil tentang masa depan kita.</p>
+    <div style="font-size:38px; margin:14px 0; color:#fff1b8; text-shadow:0 0 16px #fff1b8;">✦</div>
+    <p id="wishMessage">Semoga kita selalu punya alasan untuk saling memilih, bahkan pada hari-hari yang tidak mudah.</p>
+    <button class="extraClose" type="button" onclick="nextWish()">Buka harapan berikutnya ✧</button>
+    <button class="extraClose" type="button" onclick="closePanel('wishesOverlay')">Tutup ♡</button>
+  </div>
+</div>
+
+<div id="jarOverlay" class="extraOverlay" role="dialog" aria-modal="true" aria-labelledby="jarTitle">
+  <div class="extraCard">
+    <h2 id="jarTitle">Toples Cahaya Cinta ✨</h2>
+    <p>Satu cahaya untuk setiap alasan Khalis menyayangi Araa.</p>
+    <div class="jarArt" aria-hidden="true"></div>
+    <p id="jarMessage">Karena Araa bisa membuat hari biasa terasa istimewa. ❤️</p>
+    <button class="extraClose" type="button" onclick="nextJarMessage()">Ambil cahaya lainnya ✧</button>
+    <button class="extraClose" type="button" onclick="closePanel('jarOverlay')">Tutup ♡</button>
+  </div>
+</div>
+
+<div id="secretSceneOverlay" class="extraOverlay" role="dialog" aria-modal="true" aria-labelledby="secretSceneTitle">
+  <div class="extraCard">
+    <h2 id="secretSceneTitle">Tempat kecil untuk kita berdua ♡</h2>
+    <p>Setelah surat itu dibaca, ada satu tempat rahasia yang menunggu kalian.</p>
+    <div class="secretSky" role="img" aria-label="Pemandangan pixel art pulau kecil pada malam berbintang, rumah bercahaya, dan dua karakter yang duduk berdampingan">
+      <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        <defs>
+          <linearGradient id="secretNight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#101936"/><stop offset=".62" stop-color="#29345f"/><stop offset="1" stop-color="#9a6689"/>
+          </linearGradient>
+          <linearGradient id="secretSea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#354d78"/><stop offset="1" stop-color="#111f45"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="360" fill="url(#secretNight)"/>
+        <rect y="218" width="640" height="142" fill="url(#secretSea)"/>
+        <g fill="#fff1bd">
+          <rect class="pixelStar" x="48" y="42" width="4" height="4"/><rect class="pixelStar" x="112" y="82" width="3" height="3"/>
+          <rect class="pixelStar" x="183" y="36" width="4" height="4"/><rect class="pixelStar" x="267" y="66" width="3" height="3"/>
+          <rect class="pixelStar" x="365" y="35" width="4" height="4"/><rect class="pixelStar" x="455" y="82" width="3" height="3"/>
+          <rect class="pixelStar" x="565" y="42" width="4" height="4"/><rect class="pixelStar" x="605" y="118" width="3" height="3"/>
+          <rect x="78" y="132" width="3" height="3"/><rect x="220" y="112" width="3" height="3"/><rect x="520" y="145" width="3" height="3"/>
+        </g>
+        <g class="pixelMoon">
+          <rect x="485" y="42" width="42" height="8" fill="#f8e7ae"/><rect x="477" y="50" width="58" height="38" fill="#f8e7ae"/>
+          <rect x="485" y="88" width="42" height="8" fill="#f8e7ae"/><rect x="493" y="58" width="10" height="8" fill="#fff4cf"/>
+          <rect x="520" y="50" width="8" height="8" fill="#c9b9a0"/>
+        </g>
+        <g class="pixelShooting" fill="#fff7d2"><rect x="350" y="38" width="7" height="4"/><rect x="365" y="31" width="7" height="4"/><rect x="380" y="24" width="7" height="4"/></g>
+        <!-- pulau-pulau jauh -->
+        <path d="M0 222h74v-12h18v-9h26v9h18v12h72v18H0z" fill="#263d58"/>
+        <path d="M455 226h38v-12h14v-9h23v9h16v12h94v18H455z" fill="#263d58"/>
+        <g fill="#416b63"><rect x="80" y="184" width="8" height="32"/><rect x="72" y="177" width="24" height="12"/><rect x="88" y="168" width="18" height="12"/>
+          <rect x="530" y="183" width="8" height="33"/><rect x="518" y="176" width="24" height="12"/><rect x="536" y="166" width="18" height="12"/></g>
+        <!-- pantulan cahaya di laut -->
+        <g fill="#e7b9a8" opacity=".55"><rect x="472" y="230" width="42" height="3"/><rect x="486" y="240" width="28" height="3"/><rect x="501" y="250" width="17" height="3"/></g>
+        <g fill="#8db8c4" opacity=".65"><rect x="80" y="263" width="55" height="3"/><rect x="100" y="274" width="31" height="3"/><rect x="355" y="287" width="46" height="3"/></g>
+        <!-- pulau utama -->
+        <path d="M178 250h30v-9h30v-10h164v10h30v9h30v17h-24v17h-20v16H218v-16h-20v-17h-20z" fill="#3b6c62"/>
+        <path d="M202 268h236v18h-18v16H220v-16h-18z" fill="#654b68"/>
+        <path d="M226 302h188v12H226z" fill="#443b5d"/>
+        <!-- rumput dan bunga pixel -->
+        <g fill="#a4d28b"><rect x="215" y="239" width="8" height="8"/><rect x="410" y="239" width="8" height="8"/><rect x="250" y="230" width="5" height="5"/></g>
+        <g fill="#f6c8dc"><rect x="205" y="254" width="5" height="5"/><rect x="430" y="255" width="5" height="5"/></g>
+        <!-- rumah mungil -->
+        <g>
+          <rect x="365" y="187" width="52" height="42" fill="#a96d68"/>
+          <rect x="357" y="179" width="68" height="12" fill="#503d60"/><rect x="365" y="169" width="52" height="10" fill="#634664"/>
+          <rect x="374" y="198" width="12" height="14" fill="#ffe5a1"/><rect x="397" y="198" width="11" height="31" fill="#553d56"/>
+          <rect x="379" y="202" width="4" height="6" fill="#fff5c8"/>
+          <rect x="386" y="225" width="20" height="4" fill="#d49b86"/>
+          <rect x="388" y="157" width="6" height="12" fill="#d5b0a0"/>
+          <rect x="384" y="151" width="14" height="6" fill="#e4bdab"/>
+        </g>
+        <!-- dua karakter pixel duduk berdampingan -->
+        <g shape-rendering="crispEdges">
+          <!-- karakter Khalis -->
+          <rect x="267" y="211" width="18" height="18" fill="#302b3c"/><rect x="263" y="217" width="26" height="12" fill="#302b3c"/>
+          <rect x="270" y="205" width="14" height="7" fill="#e9b99b"/><rect x="267" y="201" width="18" height="7" fill="#282638"/>
+          <rect x="270" y="229" width="8" height="17" fill="#252b43"/><rect x="278" y="229" width="12" height="17" fill="#252b43"/>
+          <rect x="266" y="243" width="18" height="6" fill="#1c2741"/>
+          <!-- karakter Araa -->
+          <rect x="296" y="211" width="18" height="18" fill="#d98b78"/><rect x="292" y="217" width="26" height="12" fill="#d98b78"/>
+          <rect x="298" y="205" width="14" height="7" fill="#f0c6a8"/><rect x="294" y="199" width="20" height="9" fill="#49324d"/>
+          <rect x="290" y="205" width="7" height="15" fill="#49324d"/><rect x="312" y="205" width="6" height="15" fill="#49324d"/>
+          <rect x="299" y="229" width="8" height="17" fill="#b76e83"/><rect x="307" y="229" width="12" height="17" fill="#b76e83"/>
+          <rect x="297" y="243" width="20" height="6" fill="#553d5b"/>
+          <!-- tangan yang saling menggenggam -->
+          <rect x="286" y="224" width="10" height="5" fill="#f0c6a8"/>
+          <rect x="291" y="222" width="7" height="5" fill="#f0c6a8"/>
+          <!-- hati kecil -->
+          <rect x="288" y="185" width="5" height="5" fill="#ffd3df"/><rect x="298" y="185" width="5" height="5" fill="#ffd3df"/>
+          <rect x="293" y="190" width="5" height="5" fill="#ffd3df"/><rect x="288" y="195" width="15" height="5" fill="#ffd3df"/>
+        </g>
+        <!-- pepohonan kecil di pulau -->
+        <g fill="#294d4c"><rect x="228" y="213" width="8" height="29"/><rect x="218" y="207" width="28" height="12"/><rect x="222" y="199" width="20" height="10"/>
+          <rect x="446" y="218" width="8" height="25"/><rect x="436" y="210" width="28" height="12"/><rect x="440" y="202" width="20" height="10"/></g>
+        <!-- kunang-kunang -->
+        <g fill="#fff0a6">
+          <rect class="pixelFirefly" x="170" y="170" width="5" height="5"/><rect class="pixelFirefly" x="330" y="154" width="5" height="5"/>
+          <rect class="pixelFirefly" x="458" y="180" width="5" height="5"/><rect class="pixelFirefly" x="135" y="230" width="4" height="4"/>
+          <rect class="pixelFirefly" x="520" y="260" width="4" height="4"/>
+        </g>
+        <g fill="#667092" opacity=".42">
+          <rect x="30" y="104" width="34" height="7"/><rect x="42" y="97" width="20" height="7"/><rect x="58" y="111" width="20" height="5"/>
+          <rect x="300" y="118" width="42" height="6"/><rect x="313" y="111" width="23" height="7"/><rect x="334" y="124" width="18" height="5"/>
+        </g>
+        <g fill="#d99cb0" opacity=".24"><rect x="0" y="202" width="640" height="3"/><rect x="0" y="209" width="640" height="2"/></g>
+        <g fill="#493d5e"><rect x="214" y="284" width="18" height="8"/><rect x="240" y="294" width="24" height="7"/><rect x="388" y="290" width="28" height="8"/><rect x="414" y="280" width="14" height="7"/></g>
+        <g fill="#7d6077"><rect x="230" y="278" width="14" height="5"/><rect x="265" y="288" width="19" height="5"/><rect x="370" y="281" width="18" height="5"/></g>
+        <g fill="#c4a18e"><rect x="350" y="246" width="10" height="5"/><rect x="362" y="253" width="9" height="5"/><rect x="374" y="260" width="10" height="5"/></g>
+        <g fill="#f5c98f" opacity=".5"><rect x="382" y="236" width="20" height="3"/><rect x="390" y="244" width="13" height="2"/><rect x="397" y="252" width="8" height="2"/></g>
+        <g shape-rendering="crispEdges">
+          <rect x="184" y="254" width="8" height="13" fill="#31584f"/><rect x="177" y="247" width="20" height="10" fill="#47745e"/>
+          <rect x="440" y="255" width="8" height="13" fill="#31584f"/><rect x="434" y="248" width="20" height="10" fill="#47745e"/>
+          <rect x="202" y="262" width="4" height="4" fill="#f5c1d0"/><rect x="429" y="263" width="4" height="4" fill="#f5c1d0"/>
+        </g>
+        <g fill="#d7eff0" opacity=".8"><rect x="42" y="300" width="4" height="4"/><rect x="155" y="322" width="3" height="3"/><rect x="486" y="306" width="4" height="4"/><rect x="574" y="284" width="3" height="3"/></g>
+        <rect x="0" y="344" width="640" height="16" fill="#111a38" opacity=".65"/>
+      </svg>
+    </div>
+    <p>Tak perlu tempat yang sempurna. Selama bersama Araa, Khalis sudah merasa berada di tempat terbaik.</p>
+    <div class="secretActions">
+      <button type="button" onclick="showSecretFeature('memoryBook')">📖 Buku kenangan</button>
+      <button type="button" onclick="showSecretFeature('wishLantern')">🏮 Lentera harapan</button>
+      <button type="button" onclick="showSecretFeature('futureHome')">🏡 Rumah masa depan</button>
+      <button type="button" onclick="showSecretFeature('sunriseEnding')">🌅 Matahari terbit</button>
+    </div>
+
+    <section id="memoryBook" class="secretFeature" aria-live="polite">
+      <h2>📖 Buku kecil perjalanan kita</h2>
+      <div class="pixelBook">
+        <h3 id="bookPageTitle">Halaman 1 · Awal cerita</h3>
+        <p id="bookPageText">Dari banyak pertemuan yang mungkin terjadi, ada satu cerita yang ingin Khalis jaga: cerita tentang Araa.</p>
+      </div>
+      <div class="storyControls">
+        <button type="button" onclick="turnBookPage(-1)">← Sebelumnya</button>
+        <button type="button" onclick="turnBookPage(1)">Halaman berikutnya →</button>
+      </div>
+      <p id="bookPageCount">1 / 4</p>
+    </section>
+
+    <section id="wishLantern" class="secretFeature" aria-live="polite">
+      <h2>🏮 Lepaskan satu harapan</h2>
+      <p>Tuliskan harapan kecil kalian, lalu lepaskan lentera itu ke langit malam.</p>
+      <input id="lanternWishInput" type="text" maxlength="90" placeholder="Harapan kita..." style="width:min(100%,340px);padding:9px;background:#fff8ed;border:2px solid #e8c5b5;color:#42334e;font:12px 'Courier New',monospace;">
+      <div id="lanternStage" class="lanternStage"><span class="lanternMoon"></span><span class="pixelLantern"></span></div>
+      <p id="lanternWishMessage">Satu harapan kecil, untuk masa depan yang ingin kita tuju bersama. ♡</p>
+      <button class="extraClose" type="button" onclick="launchLantern()">Lepaskan lentera ✨</button>
+    </section>
+
+    <section id="futureHome" class="secretFeature" aria-live="polite">
+      <h2>🏡 Rumah kecil impian kita</h2>
+      <p>Bayangkan pulang ke tempat yang sederhana, hangat, dan selalu terasa seperti rumah.</p>
+      <div class="houseRoom">
+        <span class="houseWindow"></span><span class="houseLamp"></span><span class="houseSofa"></span>
+      </div>
+      <p>Di ruang kecil ini, semoga selalu ada dua cangkir hangat, cerita sebelum tidur, dan tangan yang saling menggenggam.</p>
+    </section>
+
+    <section id="sunriseEnding" class="secretFeature" aria-live="polite">
+      <h2>🌅 Pagi yang ingin kita sambut bersama</h2>
+      <p>Malam boleh berganti pagi. Tapi harapan Khalis untuk tetap bersama Araa tidak akan berubah.</p>
+      <div id="sunriseScene" class="sunriseScene"><span class="sunriseCloud sunriseCloudA"></span><span class="sunriseCloud sunriseCloudB"></span><span class="sunriseSun"></span><span class="sunriseHorizon"></span><span class="sunriseShore"></span><span class="sunriseCouple"></span></div>
+      <p id="sunriseCaption">Di antara semua awal yang baru, Khalis ingin menyambutnya bersama Araa. ♡</p>
+      <button class="extraClose" type="button" onclick="playSunrise()">Sambut matahari terbit ☀</button>
+    </section>
+    <button class="extraClose" type="button" onclick="closePanel('secretSceneOverlay')">Simpan momen ini ♡</button>
+  </div>
+</div>
+
+<script>
+
+const canvas = document.getElementById("scene");
+const ctx = canvas.getContext("2d");
+const lyrics = document.getElementById("lyrics");
+
+let w, h, t = 0;
+let finalScene = false;
+let finalSceneAt = 0;
+let clouds = [];
+
+function resize() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+
+    w = innerWidth;
+    h = innerHeight;
+
+    canvas.width = w * d;
+    canvas.height = h * d;
+
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+
+    clouds = [];
+
+    for (let i = 0; i < 30; i++) {
+        clouds.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            size: 30 + Math.random() * 70,
+            speed: 0.15 + Math.random() * 0.3
+        });
+    }
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+function pixel(x, y, a, b, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(
+        Math.round(x),
+        Math.round(y),
+        a,
+        b
+    );
+}
+
+// AWAN PIXEL
+function cloud(x, y, s, color, alpha = 1) {
+    ctx.globalAlpha = alpha;
+
+    pixel(x-s*.5, y, s*1.3, s*.25, color);
+    pixel(x-s*.3, y-s*.2, s*.5, s*.4, color);
+    pixel(x, y-s*.35, s*.5, s*.55, color);
+    pixel(x+s*.3, y-s*.15, s*.5, s*.4, color);
+
+    ctx.globalAlpha = 1;
+}
+
+// KARAKTER KHALIS
+function drawKhalis() {
+
+    // Celana hitam
+    pixel(-48, 10, 9, 18, "#202332");
+    pixel(-35, 10, 9, 18, "#202332");
+
+    // Sepatu
+    pixel(-53, 25, 15, 5, "#171923");
+    pixel(-38, 25, 15, 5, "#171923");
+
+    // Baju hitam
+    pixel(-57, -22, 39, 34, "#171923");
+    pixel(-62, -16, 8, 21, "#202332");
+    pixel(-22, -16, 8, 21, "#202332");
+
+    // Kepala
+    pixel(-51, -48, 27, 25, "#dba887");
+
+    // Rambut
+    pixel(-53, -54, 30, 10, "#17151e");
+    pixel(-57, -48, 8, 15, "#17151e");
+    pixel(-29, -49, 7, 12, "#17151e");
+    pixel(-47, -53, 10, 2, "#302b38");
+
+    // Mata
+    pixel(-44, -39, 3, 3, "#29253b");
+    pixel(-33, -39, 3, 3, "#29253b");
+}
+
+// KARAKTER ARAA
+function drawAraa() {
+
+    // Kaki dan sepatu: berayun pelan dari pangkal paha, tanpa mengubah bentuk karakter
+    ctx.save();
+    ctx.translate(36, 10);
+    ctx.rotate(Math.sin(t * 1.7) * 0.075);
+    ctx.translate(-36, -10);
+
+    // Celana dengan sedikit aksen lipatan
+    pixel(24, 10, 9, 18, "#49343b");
+    pixel(38, 10, 9, 18, "#49343b");
+    pixel(26, 13, 3, 11, "#5a4148");
+    pixel(40, 13, 3, 11, "#5a4148");
+
+    // Sepatu dengan highlight kecil
+    pixel(21, 25, 15, 5, "#30253a");
+    pixel(36, 25, 15, 5, "#30253a");
+    pixel(23, 25, 7, 2, "#65505a");
+    pixel(38, 25, 7, 2, "#65505a");
+    ctx.restore();
+
+    // Baju oranye dengan detail lipatan dan bayangan halus
+    pixel(12, -22, 39, 34, "#f28b36");
+    pixel(7, -16, 8, 21, "#e77a2e");
+    pixel(47, -16, 8, 21, "#e77a2e");
+    pixel(15, -20, 32, 5, "#ffb15e");
+    pixel(17, -12, 3, 17, "#d96f2d");
+    pixel(42, -10, 3, 15, "#d96f2d");
+    pixel(25, 5, 14, 3, "#f6a04c");
+
+    // Kepala
+    pixel(17, -48, 27, 25, "#f0bd9e");
+
+    // Rambut
+    pixel(15, -54, 30, 10, "#43252a");
+    pixel(11, -48, 8, 17, "#43252a");
+    pixel(39, -49, 8, 17, "#43252a");
+    pixel(19, -52, 12, 2, "#5a3438");
+    pixel(13, -43, 3, 9, "#5a3438");
+
+    // Mata
+    pixel(23, -39, 3, 3, "#29253b");
+    pixel(34, -39, 3, 3, "#29253b");
+
+    // Pita
+    pixel(39, -56, 7, 5, "#ffcfdd");
+}
+
+// SAPU TERBANG DAN DUA KARAKTER
+function drawRiders(x, y, scale) {
+
+    ctx.save();
+
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+
+    // BAYANGAN
+    pixel(-100, 31, 210, 3, "rgba(40,50,70,.3)");
+
+    // BATANG SAPU
+    ctx.save();
+    ctx.rotate(-0.035);
+
+    pixel(-115, 18, 220, 6, "#704326");
+    pixel(-115, 24, 220, 4, "#a66b3c");
+
+    // Rumbai sapu
+    pixel(-125, 8, 24, 9, "#c28a45");
+    pixel(-132, 14, 31, 6, "#b87b38");
+    pixel(-128, 20, 25, 7, "#d39a4d");
+    pixel(-122, 27, 18, 5, "#a96e36");
+
+    // Ikatan
+    pixel(-135, 12, 4, 19, "#704326");
+    pixel(-129, 9, 3, 20, "#704326");
+
+    ctx.restore();
+
+    // GAMBAR KHALIS
+    drawKhalis();
+
+    // GAMBAR ARAA: dibuat lebih pendek, dengan posisi kaki tetap sejajar
+    ctx.save();
+    ctx.translate(-25, 0);
+    ctx.translate(31, 30);
+    ctx.scale(0.72, 0.72);
+    ctx.translate(-31, -30);
+    drawAraa();
+    ctx.restore();
+
+    // NAMA DI ATAS KEPALA
+    ctx.textAlign = "center";
+    ctx.font = "bold 13px Courier New";
+
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#273653";
+
+    ctx.strokeText("KHALIS", -42, -68);
+    ctx.strokeText("ARAA", 6, -68);
+
+    ctx.fillStyle = "white";
+    ctx.fillText("KHALIS", -42, -68);
+
+    ctx.fillStyle = "#ffe5a9";
+    ctx.fillText("ARAA", 6, -68);
+
+    ctx.restore();
+}
+
+
+// PULAU-PULAU MELAYANG PIXEL ART
+function drawIsland(x, y, s) {
+    ctx.save();
+    ctx.translate(Math.round(x), Math.round(y));
+    ctx.scale(s, s);
+
+    // Lapisan rumput berbentuk bertingkat
+    pixel(-42, 0, 84, 8, "#4e9b70");
+    pixel(-34, -7, 68, 8, "#65b879");
+    pixel(-23, -13, 46, 7, "#7bc982");
+    pixel(-12, -18, 24, 6, "#91d68a");
+
+    // Tanah dan batu di bawah pulau
+    pixel(-34, 8, 68, 7, "#8b654f");
+    pixel(-27, 15, 54, 7, "#72516a");
+    pixel(-18, 22, 36, 6, "#5c5274");
+    pixel(-9, 28, 18, 5, "#77749a");
+
+    // Rumput kecil dan bunga
+    pixel(-25, -10, 7, 5, "#a1df8d");
+    pixel(17, -9, 6, 4, "#a1df8d");
+    pixel(-4, -21, 4, 3, "#ffe3a1");
+    pixel(5, -20, 3, 3, "#f5a9c4");
+
+    // Akar/air terjun pixel kecil
+    pixel(-18, 18, 4, 10, "#8ed5dc");
+    pixel(13, 16, 4, 12, "#8ed5dc");
+    pixel(15, 25, 3, 5, "#b5e9e8");
+
+    ctx.restore();
+}
+
+function drawFloatingIslands() {
+    // Pulau sedang di sisi kiri atas
+    drawIsland(w * 0.19, h * 0.31 + Math.sin(t * 0.75) * 5, 1.05);
+
+    // Pulau-pulau kecil tersebar di langit
+    drawIsland(w * 0.82, h * 0.36 + Math.sin(t * 0.9 + 1.2) * 4, 0.48);
+    drawIsland(w * 0.09, h * 0.59 + Math.sin(t * 0.8 + 2.1) * 3.5, 0.38);
+    drawIsland(w * 0.91, h * 0.62 + Math.sin(t * 1.05 + 2.8) * 3, 0.34);
+
+    // Rumah mungil bercahaya di pulau sedang
+    ctx.save();
+    ctx.translate(Math.round(w * 0.19), Math.round(h * 0.31 + Math.sin(t * 0.75) * 5 - 18));
+    ctx.fillStyle = "#8b5360";
+    pixel(-9, -7, 18, 3, "#8b5360");
+    pixel(-7, -10, 14, 4, "#b96c70");
+    pixel(-5, -14, 10, 5, "#d98a7d");
+    pixel(-6, -4, 12, 9, "#f1c78e");
+    pixel(-2, 0, 4, 5, "#78506a");
+    pixel(3, -2, 3, 3, "#fff1ad");
+    ctx.restore();
+}
+
+// DUA BURUNG KECIL TERBANG BERDAMPINGAN
+function drawBirds() {
+    const travel = (t * 24) % (w + 100);
+    const x = w + 45 - travel;
+    const y = h * 0.27 + Math.sin(t * 1.4) * 9;
+    ctx.save();
+    ctx.fillStyle = "#263b61";
+    ctx.globalAlpha = 0.82;
+    // Burung pertama
+    pixel(x, y, 7, 2, "#263b61");
+    pixel(x + 5, y - 3 - Math.sin(t * 5) * 2, 5, 2, "#263b61");
+    pixel(x + 10, y, 7, 2, "#263b61");
+    // Burung kedua, sedikit di belakang
+    pixel(x + 22, y + 8, 7, 2, "#263b61");
+    pixel(x + 27, y + 5 - Math.sin(t * 5 + 1) * 2, 5, 2, "#263b61");
+    pixel(x + 32, y + 8, 7, 2, "#263b61");
+    ctx.restore();
+}
+
+// KELopak BUNGA PINK DAN PUTIH YANG BERPUTAR TURUN
+function drawPetals() {
+    if (!finalScene) return;
+    for (let i = 0; i < 16; i++) {
+        const fall = (t * (13 + (i % 4) * 3) + i * 47) % (h + 40);
+        const x = (i * 83 + Math.sin(t * 0.8 + i) * 28 + w * 0.08) % w;
+        const y = fall - 20;
+        ctx.save();
+        ctx.translate(Math.round(x), Math.round(y));
+        ctx.rotate(Math.sin(t * 1.5 + i) * 0.7);
+        ctx.globalAlpha = 0.72;
+        ctx.fillStyle = i % 2 ? "#fff0f5" : "#ffb8d0";
+        pixel(-2, -1, 5, 3, ctx.fillStyle);
+        pixel(-1, -3, 3, 2, ctx.fillStyle);
+        ctx.restore();
+    }
+}
+
+// KONSTELASI BERBENTUK HATI DI LANGIT MALAM
+function drawHeartConstellation() {
+    if (!finalScene) return;
+
+    // Hati lebih besar dan berada di tengah langit.
+    const cx = w * 0.50;
+    const cy = h * 0.19;
+    const scale = Math.min(1.55, Math.max(1.0, w / 560)) * 1.45;
+    const points = [
+        [-25,-4],[-22,-15],[-13,-23],[-3,-22],[0,-13],
+        [3,-22],[13,-23],[22,-15],[25,-4],
+        [19,7],[10,17],[0,28],[-10,17],[-19,7]
+    ];
+
+    // Garis dirangkai bertahap, satu segmen demi satu segmen.
+    const duration = 5.2;
+    const progress = Math.min(1, Math.max(0, (t - 0.35) / duration));
+    const segments = points.length;
+    const completed = progress * segments;
+    const fullSegments = Math.floor(completed);
+    const partial = completed - fullSegments;
+
+    ctx.save();
+    ctx.translate(Math.round(cx), Math.round(cy));
+    ctx.scale(scale, scale);
+    ctx.lineWidth = 1.7 / scale;
+    ctx.strokeStyle = "#d9e7ff";
+    ctx.shadowColor = "#c9ddff";
+    ctx.shadowBlur = 5;
+
+    // Gambar segmen yang sudah selesai.
+    for (let i = 0; i < fullSegments; i++) {
+        const a = points[i];
+        const b = points[(i + 1) % segments];
+        ctx.beginPath();
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(b[0], b[1]);
+        ctx.stroke();
+    }
+
+    // Animasi segmen yang sedang digambar.
+    if (fullSegments < segments && partial > 0) {
+        const a = points[fullSegments];
+        const b = points[(fullSegments + 1) % segments];
+        ctx.beginPath();
+        ctx.moveTo(a[0], a[1]);
+        ctx.lineTo(
+            a[0] + (b[0] - a[0]) * partial,
+            a[1] + (b[1] - a[1]) * partial
+        );
+        ctx.stroke();
+    }
+
+    // Bintang kecil menyala mengikuti ujung garis yang sedang terbentuk.
+    const tipIndex = Math.min(fullSegments, segments - 1);
+    const tipA = points[tipIndex];
+    const tipB = points[(tipIndex + 1) % segments];
+    const tipX = tipA[0] + (tipB[0] - tipA[0]) * partial;
+    const tipY = tipA[1] + (tipB[1] - tipA[1]) * partial;
+    ctx.fillStyle = "#fff7d6";
+    ctx.shadowBlur = 11;
+    ctx.fillRect(Math.round(tipX - 1), Math.round(tipY - 1), 3, 3);
+
+    // Titik-titik bintang baru berkilau setelah garis selesai terbentuk.
+    if (progress >= 1) {
+        points.forEach((p, i) => {
+            const twinkle = 0.55 + 0.45 * Math.sin(t * 2.8 + i * 1.3);
+            ctx.globalAlpha = twinkle;
+            ctx.fillStyle = i % 3 === 0 ? "#fff2c7" : "#ffffff";
+            ctx.fillRect(Math.round(p[0] - 1), Math.round(p[1] - 1), 3, 3);
+        });
+
+        // Nama mereka berkilau di bawah konstelasi hati.
+        ctx.globalAlpha = 0.78 + 0.22 * Math.sin(t * 2.1);
+        ctx.shadowColor = "#dce8ff";
+        ctx.shadowBlur = 9;
+        ctx.fillStyle = "#fff4dc";
+        ctx.textAlign = "center";
+        ctx.font = `bold ${Math.max(10, Math.min(15, w * 0.018))}px Courier New`;
+        ctx.fillText("KHALIS  ♡  ARAA", 0, 52);
+    }
+    ctx.restore();
+}
+
+// KUNANG-KUNANG, BINTANG JATUH, DAN HATI KECIL UNTUK ADEGAN AKHIR
+function drawFinalMagic() {
+    if (!finalScene) return;
+
+    const elapsed = t - finalSceneAt;
+    const alpha = Math.min(1, elapsed / 2.5);
+
+    // Kunang-kunang menyebar dari langit hingga dekat pulau dan pasangan
+    for (let i = 0; i < 26; i++) {
+        const baseX = ((i * 137.5 + 37) % 100) / 100;
+        const baseY = ((i * 61.7 + 13) % 100) / 100;
+        const driftX = Math.sin(t * (0.35 + (i % 4) * 0.08) + i * 1.9) * 2.8;
+        const driftY = Math.cos(t * (0.42 + (i % 3) * 0.07) + i * 1.37) * 3.2;
+        const x = Math.max(5, Math.min(w - 5, baseX * w + driftX));
+        const y = Math.max(8, Math.min(h - 45, baseY * h + driftY));
+        const glow = 0.28 + 0.72 * (0.5 + 0.5 * Math.sin(t * 2.6 + i * 1.41));
+        const size = i % 5 === 0 ? 4 : 3;
+        ctx.save();
+        ctx.globalAlpha = alpha * glow;
+        ctx.fillStyle = "#fff4a8";
+        ctx.fillRect(Math.round(x), Math.round(y), size, size);
+        ctx.fillRect(Math.round(x) - 2, Math.round(y) + 1, size + 4, 1);
+        ctx.restore();
+    }
+
+    // Hati kecil naik perlahan di sekitar mereka
+    for (let i = 0; i < 7; i++) {
+        const x = w * 0.5 + Math.sin(t * 0.7 + i * 2.1) * (48 + i * 8);
+        const y = h * 0.62 - ((t * 13 + i * 31) % 105);
+        ctx.save();
+        ctx.globalAlpha = alpha * 0.78;
+        ctx.fillStyle = i % 2 ? "#fff0f5" : "#ffffff";
+        ctx.font = "14px Arial";
+        ctx.fillText("♥", Math.round(x), Math.round(y));
+        ctx.restore();
+    }
+
+    // Bintang jatuh spesial menggambar jejak berbentuk hati.
+    const heartCycle = (elapsed - 2.2) % 11;
+    if (heartCycle >= 0 && heartCycle < 2.6) {
+        const p = heartCycle / 2.6;
+        const angle = p * Math.PI * 2;
+        const hx = w * 0.77 + 13 * 16 * Math.pow(Math.sin(angle), 3);
+        const hy = h * 0.22 - 13 * (13 * Math.cos(angle) - 5 * Math.cos(2 * angle)
+                    - 2 * Math.cos(3 * angle) - Math.cos(4 * angle)) / 16;
+        const heartScale = Math.min(1, w / 700);
+        const px = w * 0.77 + (hx - w * 0.77) * heartScale;
+        const py = h * 0.22 + (hy - h * 0.22) * heartScale;
+        ctx.save();
+        ctx.globalAlpha = alpha * (1 - p * 0.45);
+        ctx.fillStyle = "#fff6cf";
+        ctx.shadowColor = "#fff0bd";
+        ctx.shadowBlur = 14;
+        ctx.fillRect(Math.round(px), Math.round(py), 4, 4);
+        ctx.restore();
+    }
+
+    // Bintang jatuh muncul berkala di langit malam
+    const cycle = elapsed % 8.5;
+    if (cycle < 1.05) {
+        const progress = cycle / 1.05;
+        const sx = w * (0.16 + progress * 0.55);
+        const sy = h * (0.13 + progress * 0.22);
+        ctx.save();
+        ctx.globalAlpha = alpha * (1 - progress * 0.25);
+        ctx.strokeStyle = "#fff8d8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx - 30, sy - 15);
+        ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(Math.round(sx) - 1, Math.round(sy) - 1, 4, 4);
+        ctx.restore();
+    }
+}
+
+
+// JALAN CAHAYA MENUJU MASA DEPAN
+function drawFuturePath() {
+    if (!finalScene) return;
+    const elapsed = t - finalSceneAt;
+    const progress = Math.min(1, Math.max(0, (elapsed - 4) / 8));
+    if (progress <= 0) return;
+
+    ctx.save();
+    ctx.globalAlpha = progress * (0.48 + 0.16 * Math.sin(t * 2));
+    ctx.strokeStyle = "#ffe8bd";
+    ctx.shadowColor = "#fff0c9";
+    ctx.shadowBlur = 12;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([3, 9]);
+    ctx.lineDashOffset = -t * 9;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.08, h * 0.83);
+    ctx.bezierCurveTo(w * 0.28, h * 0.77, w * 0.35, h * 0.84, w * 0.50, h * 0.79);
+    ctx.bezierCurveTo(w * 0.66, h * 0.74, w * 0.76, h * 0.80, w * 0.92, h * 0.73);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    for (let i = 0; i < 9; i++) {
+        const p = (i / 9 + (t * 0.035) % 1) % 1;
+        const x = w * (0.08 + p * 0.84);
+        const y = h * (0.83 - 0.10 * Math.sin(p * Math.PI) + 0.015 * Math.sin(p * Math.PI * 2));
+        ctx.fillStyle = "#fff5d5";
+        ctx.fillRect(Math.round(x), Math.round(y), 3, 3);
+    }
+    ctx.restore();
+}
+
+// ANIMASI LANGIT
+function animate() {
+
+    t += 0.016;
+
+    // LANGIT
+    let sky = ctx.createLinearGradient(0, 0, 0, h);
+
+    sky.addColorStop(0, "#1768c4");
+    sky.addColorStop(.45, "#3888cf");
+    sky.addColorStop(.75, "#8da6cf");
+    sky.addColorStop(1, "#f4afc2");
+
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    // BINTANG
+    for (let i = 0; i < 100; i++) {
+
+        let x = (i * 97) % w;
+        let y = (i * 53) % (h * .65);
+
+        let a = .3 + .6 *
+            (.5 + .5 * Math.sin(t * 2 + i));
+
+        ctx.fillStyle = `rgba(255,255,255,${a})`;
+
+        ctx.fillRect(x, y, 2, 2);
+    }
+
+    // Peralihan perlahan ke langit malam saat ending dimulai
+    if (finalScene) {
+        const nightAlpha = Math.min(0.76, (t - finalSceneAt) / 5 * 0.76);
+        ctx.fillStyle = `rgba(18, 25, 67, ${nightAlpha})`;
+        ctx.fillRect(0, 0, w, h);
+    }
+
+    // BULAN
+    ctx.fillStyle = "#b3e4d7";
+
+    ctx.beginPath();
+    ctx.arc(w * .73, h * .22, 25, 0, Math.PI * 2);
+    ctx.fill();
+
+    // AWAN BERGERAK
+    clouds.forEach((c, i) => {
+
+        c.x -= c.speed;
+
+        if (c.x < -150) {
+            c.x = w + 100;
+        }
+
+        cloud(
+            c.x,
+            c.y,
+            c.size,
+            i % 2 ? "#f0b5c8" : "#a8c7e8",
+            .58
+        );
+    });
+
+    // AWAN BAGIAN BAWAH
+    for (let i = 0; i < 15; i++) {
+
+        let x = ((i * 130 + t * 5) % (w + 200)) - 100;
+        let y = h * .85 + (i % 3) * 35;
+
+        cloud(
+            x,
+            y,
+            110,
+            i % 2 ? "#f5bac9" : "#f7c8d0",
+            .95
+        );
+    }
+
+    // BURUNG-BURUNG KECIL TERBANG BERSAMA
+    drawBirds();
+
+    // PULAU MELAYANG DI LATAR BELAKANG
+    drawFloatingIslands();
+
+    // JALAN CAHAYA DI LATAR, MENUJU MASA DEPAN
+    drawFuturePath();
+
+    // DUA ORANG DI ATAS SAPU
+    let scale = Math.max(
+        .72,
+        Math.min(Math.min(w, h) / 470, 1.2)
+    );
+
+    let riderY = h * .68 + Math.sin(t * 1.5) * 13;
+
+    drawRiders(
+        w * .5,
+        riderY,
+        scale
+    );
+
+    // Hati putih pixel-art muncul di atas kepala saat pesan terakhir selesai
+    if (finalScene) {
+        const hx = w * .5 - 7 * scale;
+        const hy = riderY - 104 * scale + Math.sin(t * 2) * 2;
+        const pulse = 1 + Math.sin(t * 3.2) * 0.12;
+        ctx.save();
+        ctx.translate(Math.round(hx), Math.round(hy));
+        ctx.scale(scale * pulse, scale * pulse);
+        ctx.shadowColor = "#fff4fb";
+        ctx.shadowBlur = 10 + (Math.sin(t * 3.2) + 1) * 8;
+        ctx.fillStyle = "#ffffff";
+        pixel(0, 0, 5, 5, "#ffffff");
+        pixel(10, 0, 5, 5, "#ffffff");
+        pixel(-5, 5, 25, 5, "#ffffff");
+        pixel(0, 10, 15, 5, "#ffffff");
+        pixel(5, 15, 5, 5, "#ffffff");
+        ctx.restore();
+    }
+
+    drawHeartConstellation();
+    drawPetals();
+    drawFinalMagic();
+
+    // HATI MELAYANG
+    for (let i = 0; i < 8; i++) {
+
+        let x = (i * 125 + t * 18) % w;
+        let y = h * .3 + Math.sin(t + i) * 35;
+
+        ctx.fillStyle = "#ffe1ed";
+        ctx.font = "18px Arial";
+
+        ctx.fillText("♥", x, y);
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+// LIRIK EFEK MENGETIK
+const lines = [
+    "Hadiah Anniversary Ke-5",
+    "Happy Anniversary Sayang Ga Nyangka Kita Udah Sampe Sejauh Ini,Aku Ga Nyangka Kita Udah Bareng Sampe Sekarang",
+    "Moga Kedepan Nya Kita Tetep Bersama Sampe Nikah Ya,Aku Janji Bakal Selalu Temenin Ara Setiap Saat",
+    "Khalis Sayang Araa Selamanya ❤️"
+];
+
+let lineIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeLyrics() {
+
+    let current = lines[lineIndex];
+
+    if (!deleting) {
+
+        charIndex++;
+
+        lyrics.textContent =
+            current.substring(0, charIndex);
+
+        if (charIndex >= current.length) {
+
+            if (lineIndex === lines.length - 1) {
+                finalScene = true;
+                finalSceneAt = t;
+                lyrics.textContent = "";
+                lyrics.classList.add("final-message");
+                lyrics.style.display = "none";
+                document.getElementById("finalNote").classList.add("show");
+                document.getElementById("replayButton").classList.add("show");
+                document.getElementById("surpriseDock").classList.add("show");
+                if (!oneTimeMessageShown) {
+                    oneTimeMessageShown = true;
+                    setTimeout(() => {
+                        const note = document.getElementById("oneTimeMessage");
+                        note.classList.add("show");
+                        setTimeout(() => note.classList.remove("show"), 9000);
+                    }, 12000);
+                }
+                return;
+            }
+
+            deleting = true;
+            setTimeout(typeLyrics, 2500);
+            return;
+        }
+
+        setTimeout(typeLyrics, 85);
+
+    } else {
+
+        charIndex--;
+
+        lyrics.textContent =
+            current.substring(0, charIndex);
+
+        if (charIndex <= 0) {
+
+            deleting = false;
+
+            lineIndex =
+                (lineIndex + 1) % lines.length;
+
+            setTimeout(typeLyrics, 500);
+            return;
+        }
+
+        setTimeout(typeLyrics, 30);
+    }
+}
+
+let secretSceneShown = false;
+const jarMessages = [
+    "Karena Araa bisa membuat hari biasa terasa istimewa. ❤️",
+    "Karena senyum Araa adalah salah satu hal favorit Khalis.",
+    "Karena bersama Araa, hal sederhana pun jadi kenangan.",
+    "Karena Khalis selalu punya alasan baru untuk menyayangi Araa.",
+    "Dan karena, dari sekian banyak bintang, Khalis tetap memilih Araa. ♥"
+];
+let jarMessageIndex = 0;
+
+const wishes = [
+    "Semoga kita selalu punya alasan untuk saling memilih, bahkan pada hari-hari yang tidak mudah.",
+    "Semoga setiap mimpi yang kita ceritakan bisa perlahan kita wujudkan bersama.",
+    "Semoga jarak, waktu, dan kesibukan tidak membuat kita lupa untuk saling menjaga.",
+    "Semoga kelak kita bisa mengenang perjalanan ini sambil tersenyum karena sudah bertahan bersama.",
+    "Semoga rumah paling nyaman bagi kita selalu hadir saat kita saling menggenggam tangan. ♡"
+];
+let wishIndex = 0;
+let oneTimeMessageShown = false;
+
+function openLoveLetter() {
+    document.getElementById("letterOverlay").classList.add("show");
+}
+function closeLoveLetter() {
+    document.getElementById("letterOverlay").classList.remove("show");
+    if (!secretSceneShown) {
+        secretSceneShown = true;
+        setTimeout(() => document.getElementById("secretSceneOverlay").classList.add("show"), 450);
+    }
+}
+function openGallery() {
+    document.getElementById("galleryOverlay").classList.add("show");
+}
+function openJar() {
+    document.getElementById("jarOverlay").classList.add("show");
+}
+function closePanel(id) {
+    document.getElementById(id).classList.remove("show");
+}
+function nextJarMessage() {
+    jarMessageIndex = (jarMessageIndex + 1) % jarMessages.length;
+    const message = document.getElementById("jarMessage");
+    message.style.opacity = "0";
+    setTimeout(() => {
+        message.textContent = jarMessages[jarMessageIndex];
+        message.style.opacity = "1";
+    }, 180);
+}
+function openWishes() {
+    document.getElementById("wishesOverlay").classList.add("show");
+}
+function nextWish() {
+    wishIndex = (wishIndex + 1) % wishes.length;
+    const el = document.getElementById("wishMessage");
+    el.style.opacity = "0";
+    setTimeout(() => {
+        el.textContent = wishes[wishIndex];
+        el.style.opacity = "1";
+    }, 180);
+}
+
+const bookPages = [
+    ["Halaman 1 · Awal cerita", "Dari banyak pertemuan yang mungkin terjadi, ada satu cerita yang ingin Khalis jaga: cerita tentang Araa."],
+    ["Halaman 2 · Hal sederhana", "Tawa kecil, obrolan sederhana, dan waktu yang kita luangkan bersama bisa menjadi kenangan paling berharga."],
+    ["Halaman 3 · Saat tidak mudah", "Kalau suatu hari langkah terasa berat, semoga kita tetap memilih untuk saling mendengar, memahami, dan menggenggam."],
+    ["Halaman 4 · Cerita selanjutnya", "Buku ini belum selesai. Masih ada banyak halaman kosong yang ingin Khalis isi bersama Araa. ♡"]
+];
+let bookPageIndex = 0;
+
+function showSecretFeature(id) {
+    document.querySelectorAll("#secretSceneOverlay .secretFeature").forEach(panel => panel.classList.remove("show"));
+    const target = document.getElementById(id);
+    if (target) target.classList.add("show");
+    if (id === "sunriseEnding") {
+        const scene = document.getElementById("sunriseScene");
+        if (scene) scene.classList.remove("dawn");
+    }
+}
+function turnBookPage(direction) {
+    bookPageIndex = (bookPageIndex + direction + bookPages.length) % bookPages.length;
+    document.getElementById("bookPageTitle").textContent = bookPages[bookPageIndex][0];
+    document.getElementById("bookPageText").textContent = bookPages[bookPageIndex][1];
+    document.getElementById("bookPageCount").textContent = `${bookPageIndex + 1} / ${bookPages.length}`;
+}
+function launchLantern() {
+    const stage = document.getElementById("lanternStage");
+    const input = document.getElementById("lanternWishInput");
+    const message = document.getElementById("lanternWishMessage");
+    const wish = input.value.trim();
+    message.textContent = wish ? `Harapan kalian: “${wish}” Semoga perlahan menjadi nyata. ♡` : "Semoga kita selalu punya keberanian untuk tumbuh dan bermimpi bersama. ♡";
+    stage.classList.remove("launched");
+    void stage.offsetWidth;
+    stage.classList.add("launched");
+}
+function playSunrise() {
+    const scene = document.getElementById("sunriseScene");
+    const caption = document.getElementById("sunriseCaption");
+    scene.classList.remove("dawn");
+    void scene.offsetWidth;
+    scene.classList.add("dawn");
+    caption.textContent = "Malam boleh berganti pagi, bintang boleh menghilang, tapi harapanku untuk tetap bersamamu tidak akan berubah. — Khalis ♡";
+}
+
+function previewMemory(input, imageId) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+        document.getElementById(imageId).src = reader.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+typeLyrics();
+
+</script>
+
+</body>
+</html>
